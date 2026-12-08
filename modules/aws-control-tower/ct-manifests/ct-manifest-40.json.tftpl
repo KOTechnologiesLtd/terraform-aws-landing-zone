@@ -1,0 +1,37 @@
+{
+  "governedRegions": ${jsonencode(governed_regions)},
+  "centralizedLogging": {
+    "accountId": "${log_archive_account_id}",
+    "enabled": ${centralized_logging_enabled},
+    "configurations": {
+      "loggingBucket": {
+        "retentionDays": ${logging_bucket_retention_days}
+      },
+      "accessLoggingBucket": {
+        "retentionDays": ${access_logging_bucket_retention_days}
+      }
+    }
+  },
+  "securityRoles": {
+    "enabled": ${security_roles_enabled},
+    "accountId": "${audit_account_id}"
+  },
+  "accessManagement": {
+    "enabled": ${access_management_enabled}
+  },
+  "config": {
+    "enabled": ${config_enabled},
+    "accountId": "${audit_account_id}",
+    "configurations": {
+      "loggingBucket": {
+        "retentionDays": ${logging_bucket_retention_days}
+      },
+      "accessLoggingBucket": {
+        "retentionDays": ${config_logging_bucket_retention_days}
+      }
+    }
+  },
+  "backup": {
+    "enabled": ${backup_enabled}
+  }
+}
